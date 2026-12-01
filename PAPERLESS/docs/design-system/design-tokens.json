@@ -1,0 +1,16 @@
+{
+  "color": {
+    "bg-paper": { "value": "#FAF6F0" },
+    "bg-card": { "value": "#FFFFFF" },
+    "bg-sidebar": { "value": "#1E1716" },
+    "text-ink": { "value": "#231A18" },
+    "text-secondary": { "value": "#6B5E5A" },
+    "action-primary": { "value": "#5E2C27" },
+    "status-valid": { "value": "#5E6B47" },
+    "status-warning": { "value": "#A95443" }
+  },
+  "font": {
+    "sans": { "value": "Inter, system-ui, sans-serif" },
+    "mono": { "value": "IBM Plex Mono, monospace" }
+  }
+}
