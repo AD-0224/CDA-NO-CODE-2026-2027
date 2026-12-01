@@ -1,0 +1,29 @@
+:root {
+  --bg-paper: #FAF6F0;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F4EFE6;
+  --bg-input: #EFE9DF;
+  --border-paper: #E6DFD5;
+  --border-hover: #D5C9B9;
+  --bg-sidebar: #1E1716;
+  --bg-curtain: #1F1A18;
+  --dark-bg: #161211;
+  --dark-card: #1F1A18;
+  --dark-subtle: #282220;
+  --dark-border: #362E2B;
+  --text-ink: #231A18;
+  --text-secondary: #6B5E5A;
+  --text-muted: #8C7E7A;
+  --action-primary: #5E2C27;
+  --action-hover: #4A211D;
+  --action-soft: #F5E8E7;
+  --status-valid: #5E6B47;
+  --status-warning: #A95443;
+  --status-urgent: #5E2C27;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius-pill: 9999px;
+  --radius-card: 16px;
+  --radius-modal: 24px;
+  --radius-input: 12px;
+}

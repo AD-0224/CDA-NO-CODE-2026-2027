@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "../../docs/design-system/tokens.css";
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-color: #161211;
+  color: #FAF6F0;
+}
+
+.paper-dots {
+  background-image: radial-gradient(rgba(35, 26, 24, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.dark .paper-dots {
+  background-image: radial-gradient(rgba(250, 246, 240, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+}
