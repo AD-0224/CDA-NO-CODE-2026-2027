@@ -2,10 +2,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @import "../../docs/design-system/tokens.css";
 
+* { box-sizing: border-box; }
+
 body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-paper);
-  color: var(--text-ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #FAF6F0;
+  color: #231A18;
   margin: 0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -16,12 +18,101 @@ body {
   color: #FAF6F0;
 }
 
+/* Chiffres tabulaires alignés */
+.font-mono, [class*="font-mono"] {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1, 'zero' 0;
+  letter-spacing: -0.005em;
+}
+
+/* Motif de points discret sur le fond */
 .paper-dots {
   background-image: radial-gradient(rgba(35, 26, 24, 0.05) 1px, transparent 0);
   background-size: 22px 22px;
 }
-
 .dark .paper-dots {
   background-image: radial-gradient(rgba(250, 246, 240, 0.04) 1px, transparent 0);
   background-size: 22px 22px;
+}
+
+/* Cartes éditoriales avec léger soulèvement au survol */
+.editorial-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+.editorial-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -10px rgba(94, 44, 39, 0.09);
+  border-color: #D5C9B9;
+}
+.dark .editorial-card:hover {
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+  border-color: #4A3F3B;
+}
+
+/* Halo doux qui suit la souris */
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -210px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(94, 44, 39, 0.055) 0%, rgba(169, 84, 67, 0.02) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+.dark .cursor-aura {
+  background: radial-gradient(circle, rgba(169, 84, 67, 0.09) 0%, transparent 70%);
+}
+
+/* Mode Guichet haute lisibilité */
+.guichet-overlay {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* Surbrillance lecture vocale */
+.tts-current {
+  outline: 1.5px dashed #5E2C27;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.dark .tts-current { outline-color: #D07A6E; }
+
+/* Options d'accessibilité */
+html.a11y-large-text { font-size: 118%; }
+html.a11y-contrast [class*="text-[#6B5E5A]"],
+html.a11y-contrast [class*="text-[#8C7E7A]"] { color: #231A18 !important; }
+html.a11y-contrast.dark [class*="text-[#6B5E5A]"],
+html.a11y-contrast.dark [class*="text-[#8C7E7A]"] { color: #FFFFFF !important; }
+html.a11y-contrast *:focus-visible { outline: 3px solid #5E2C27 !important; outline-offset: 2px; }
+
+html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+html.a11y-reduce-motion .cursor-aura { display: none !important; }
+html.a11y-reduce-motion .editorial-card:hover { transform: none !important; }
+
+/* Fond papier lin éditorial avec halos pastel terracotta & olive (mode clair) */
+.bg-paperless-canvas {
+  background-color: #F6F1E9;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(164, 72, 58, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(101, 107, 75, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #FAF6F0 0%, #F2ECE1 100%);
+}
+
+/* Version mode sombre assortie */
+.dark .bg-paperless-canvas {
+  background-color: #130E0D;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(132, 47, 48, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(101, 107, 75, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #161211 0%, #130E0D 100%);
 }

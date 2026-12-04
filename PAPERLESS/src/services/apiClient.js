@@ -44,15 +44,26 @@ export async function getCadastreParcelle(lon, lat) {
   }
 }
 
-// 4. API Établissements Publics
+// 4. API Annuaire Service Public (remplace l'ancienne API Établissements Publics)
 export async function getPublicEstablishments(citycode) {
   try {
     const response = await axios.get(
-      `https://etablissements-publics.api.gouv.fr/v3/communes/${citycode}/mairie+centre_impots_fonciers+cpam`
+      'https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records',
+      { params: { where: `code_insee_commune="${citycode}"`, limit: 6 } }
     );
-    return response.data.features || [];
+    return (response.data.results || []).map((item) => ({
+      properties: {
+        nom: item.nom,
+        adresses: [{ lignes: [item.adresse ? JSON.parse(item.adresse)[0]?.nom_commune : ''] }],
+        telephone: item.telephone ? JSON.parse(item.telephone)[0]?.valeur : 'Accueil sur place',
+        url: item.url_service_public
+      }
+    }));
   } catch (error) {
-    console.error('Erreur API Établissements Publics :', error);
+    console.error('Erreur API Annuaire Service Public :', error);
     throw new Error("Impossible de charger les établissements publics de cette commune.");
   }
 }
+
+
+//https://service-public.gouv.fr(adresse, "Saint-Etienne").
